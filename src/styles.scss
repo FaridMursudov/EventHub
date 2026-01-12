@@ -1,1 +1,63 @@
 /* You can add global styles to this file, and also import other style files */
+
+// Romantic Color Palette
+:root {
+  --primary-rose: #d4a5a5;
+  --primary-pink: #ffb6c1;
+  --primary-blush: #ffc0cb;
+  --secondary-lavender: #e6e6fa;
+  --secondary-peach: #ffdab9;
+  --accent-gold: #d4af37;
+  --accent-champagne: #f7e7ce;
+  --dark-rose: #8b4f5a;
+  --text-dark: #4a4a4a;
+  --text-light: #ffffff;
+  --bg-light: #fffbfa;
+  --bg-white: #ffffff;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Montserrat', sans-serif;
+  color: var(--text-dark);
+  background-color: var(--bg-light);
+  overflow-x: hidden;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: 'Playfair Display', serif;
+  color: var(--dark-rose);
+}
+
+// Smooth transitions
+* {
+  transition: all 0.3s ease;
+}
+
+// Custom scrollbar
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-light);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--primary-rose);
+  border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--dark-rose);
+}

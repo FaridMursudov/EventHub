@@ -1,0 +1,64 @@
+.pagination-wrapper {
+    border-top: 1px solid rgba(212, 175, 55, 0.1);
+
+    .pagination {
+        gap: 8px;
+
+        .page-item {
+            .page-link {
+                border: 1px solid rgba(212, 165, 165, 0.2);
+                border-radius: 12px;
+                color: #4a4a4a;
+                font-family: 'Outfit', sans-serif;
+                font-weight: 600;
+                width: 44px;
+                height: 44px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                padding: 0;
+                transition: all 0.3s ease;
+                background: white;
+                font-size: 0.95rem;
+                text-decoration: none;
+
+                i {
+                    font-size: 1.1rem;
+                    display: block;
+                }
+
+                &:hover {
+                    background-color: rgba(212, 165, 165, 0.1);
+                    color: #d4af37;
+                    border-color: #d4af37;
+                    transform: translateY(-2px);
+                }
+
+                &:focus {
+                    box-shadow: 0 0 0 0.25rem rgba(212, 175, 55, 0.1);
+                    background-color: white;
+                }
+            }
+
+            &.active {
+                .page-link {
+                    background: linear-gradient(135deg, #d4af37 0%, #b8962d 100%);
+                    border-color: #d4af37;
+                    color: white !important;
+                    box-shadow: 0 4px 12px rgba(212, 175, 55, 0.25);
+                }
+            }
+
+            &.disabled {
+                .page-link {
+                    background-color: #f8f9fa;
+                    color: #ced4da !important;
+                    border-color: #e9ecef;
+                    cursor: not-allowed;
+                    opacity: 0.6;
+                    transform: none;
+                }
+            }
+        }
+    }
+}

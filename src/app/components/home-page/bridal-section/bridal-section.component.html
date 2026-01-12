@@ -1,0 +1,42 @@
+<div class="section-container">
+    <div class="container text-body">
+        <div class="d-flex justify-content-between align-items-end mb-5">
+            <h2 class="section-title">Gəlinlik salonları</h2>
+            <a routerLink="/bridal-stores" class="view-all-link">
+                Bütün salonları göstər <i class="bi bi-arrow-right"></i>
+            </a>
+        </div>
+
+        <div class="row g-4">
+            @for (bridal of bridals; track bridal.id) {
+            <!-- <div class="col-md-4">
+                <div class="card h-100 bridal-card border-0 shadow-sm">
+                    <div class="img-wrapper">
+                        <img [src]="bridal.image" class="bridal-img" [alt]="bridal.name">
+                        @if (bridal.badge) {
+                        <div class="card-badge">
+                            <i class="bi me-1" [ngClass]="{
+                                'bi-gem': bridal.badge === 'Premium',
+                                'bi-stars': bridal.badge === 'Yeni'
+                            }"></i>
+                            {{ bridal.badge }}
+                        </div>
+                        }
+                    </div>
+                    <div class="card-body">
+                        <h5 class="card-title">{{ bridal.name }}</h5>
+                        <p class="card-text">{{ bridal.location }}</p>
+                        <div class="card-footer-info">
+                            <span class="price-range">{{ bridal.price }}</span>
+                            <span class="rating"><i class="bi bi-star-fill"></i> {{ bridal.rating }}</span>
+                        </div>
+                    </div>
+                </div>
+            </div> -->
+            <div class="col-md-3">
+                <app-main-item-card [cardDetails]="bridal"></app-main-item-card>
+            </div>
+            }
+        </div>
+    </div>
+</div>

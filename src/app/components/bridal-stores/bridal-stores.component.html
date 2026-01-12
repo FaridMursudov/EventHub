@@ -1,0 +1,98 @@
+<!-- Top Carousel Section -->
+<div id="bridalsCarousel" class="carousel slide carousel-fade">
+    <div class="carousel-indicators">
+        <button type="button" data-bs-target="#bridalsCarousel" *ngFor="let item of carouselBridals; let i = index"
+            [attr.data-bs-slide-to]="i" [class.active]="i === 0" [attr.aria-label]="'Slide ' + (i + 1)"></button>
+    </div>
+    <div class="carousel-inner shadow-lg">
+        <div class="carousel-item" *ngFor="let item of carouselBridals; let i = index" [class.active]="i === 0">
+            <div class="carousel-img-wrapper">
+                <img [src]="item.imageUrl" class="d-block w-100 carousel-img" [alt]="item.name">
+                <div class="carousel-caption d-none d-md-block">
+                    <h2 class="display-4 fw-bold">{{item.name}}</h2>
+                    <p class="lead">{{item.address}}</p>
+                    <div class="badge bg-gold px-3 py-2" *ngIf="item.badge">{{item.badge}}</div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <button class="carousel-control-prev" type="button" data-bs-target="#bridalsCarousel" data-bs-slide="prev">
+        <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+        <span class="visually-hidden">Əvvəlki</span>
+    </button>
+    <button class="carousel-control-next" type="button" data-bs-target="#bridalsCarousel" data-bs-slide="next">
+        <span class="carousel-control-next-icon" aria-hidden="true"></span>
+        <span class="visually-hidden">Növbəti</span>
+    </button>
+</div>
+
+<!-- Main Section -->
+<div class="container py-5">
+    <!-- Filter Section -->
+    <div class="filter-section mb-5 p-4 shadow-sm">
+        <div class="row g-3 align-items-end">
+            <div class="col-lg-4 col-md-6">
+                <label class="form-label">Axtarış</label>
+                <div class="input-group">
+                    <span class="input-group-text"><i class="bi bi-search"></i></span>
+                    <input type="text" class="form-control" placeholder="Salon adı...">
+                </div>
+            </div>
+            <div class="col-lg-2 col-md-6">
+                <app-dropdown [label]="'Məkan'" [items]="locationOptions" [selectedKey]="selectedLocationKey"
+                    (selectionChange)="onLocationChange($event)">
+                </app-dropdown>
+            </div>
+            <div class="col-lg-2 col-md-6">
+                <app-dropdown [label]="'Üslub'" [items]="styleOptions" [selectedKey]="selectedStyleKey"
+                    (selectionChange)="onStyleChange($event)">
+                </app-dropdown>
+            </div>
+            <div class="col-lg-2 col-md-6">
+                <app-dropdown [label]="'Qiymət'" [items]="priceOptions" [selectedKey]="selectedPriceKey"
+                    (selectionChange)="onPriceChange($event)">
+                </app-dropdown>
+            </div>
+            <div class="col-lg-2">
+                <button class="btn btn-gold w-100">Axtar</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="section-header mb-5">
+        <h1 class="section-title">Gəlinlik Salonları</h1>
+        <p class="text-muted">Ən möhtəşəm toy mərasimləri üçün seçilmiş gəlinliklər</p>
+    </div>
+
+    <div class="row g-4">
+        <div class="col-md-4 col-lg-3" *ngFor="let bridal of bridals">
+            <app-main-item-card [cardDetails]="bridal"></app-main-item-card>
+            <!-- <div class="card h-100 restaurant-card border-0 shadow-sm">
+                <div class="img-wrapper">
+                    <img [src]="item.image" class="restaurant-img" [alt]="item.name">
+                    <div class="card-badge" *ngIf="item.badge">
+                        <i class="bi me-1" [ngClass]="{
+                            'bi-gem': item.badge === 'Premium',
+                            'bi-stars': item.badge === 'Yeni'
+                        }"></i>
+                        {{item.badge}}
+                    </div>
+                </div>
+                <div class="card-body d-flex flex-column">
+                    <h5 class="card-title">{{item.name}}</h5>
+                    <p class="card-text mb-2"><i class="bi bi-geo-alt me-1"></i>{{item.location}}</p>
+                    <div class="card-footer-info mb-3">
+                        <span class="price-range">{{item.price}}</span>
+                        <span class="rating"><i class="bi bi-star-fill me-1"></i>{{item.rating}}</span>
+                    </div>
+                    <a [routerLink]="['/bridal-stores', item.id]" class="btn btn-outline-gold w-100 mt-auto fw-bold">
+                        Ətraflı Bax <i class="bi bi-arrow-right ms-2"></i>
+                    </a>
+                </div>
+            </div> -->
+        </div>
+    </div>
+
+    <!-- Pagination Section -->
+    <app-pagination [totalCount]="120"></app-pagination>
+</div>

@@ -1,0 +1,43 @@
+<div class="section-container">
+    <div class="container text-body">
+        <div class="d-flex justify-content-between align-items-end mb-5">
+            <h2 class="section-title">Restoranlar</h2>
+            <a routerLink="/restaurants" class="view-all-link">
+                Bütün restoranları göstər <i class="bi bi-arrow-right"></i>
+            </a>
+        </div>
+
+        <div class="row g-4">
+            @for (restaurant of restaurants; track restaurant.id) {
+            <div class="col-md-3">
+                <app-main-item-card [cardDetails]="restaurant"></app-main-item-card>
+            </div>
+
+            <!-- <div class="col-md-4">
+                <div class="card h-100 restaurant-card border-0 shadow-sm">
+                    <div class="img-wrapper">
+                        <img [src]="restaurant.image" class="restaurant-img" [alt]="restaurant.name">
+                        @if (restaurant.badge) {
+                        <div class="card-badge">
+                            <i class="bi me-1" [ngClass]="{
+                                'bi-gem': restaurant.badge === 'Premium', 
+                                'bi-stars': restaurant.badge === 'Yeni'
+                            }"></i>
+                            {{ restaurant.badge }}
+                        </div>
+                        }
+                    </div>
+                    <div class="card-body">
+                        <h5 class="card-title">{{ restaurant.name }}</h5>
+                        <p class="card-text">{{ restaurant.location }}</p>
+                        <div class="card-footer-info">
+                            <span class="price-range">{{ restaurant.halls?.length || 0 }} Zal</span>
+                            <span class="rating"><i class="bi bi-star-fill"></i> {{ restaurant.rating }}</span>
+                        </div>
+                    </div>
+                </div>
+            </div> -->
+            }
+        </div>
+    </div>
+</div>

@@ -1,0 +1,121 @@
+<!-- Contact Hero Section -->
+<div class="contact-hero">
+    <div class="container text-center">
+        <h1 class="display-3 fw-bold mb-3">Bizimlə əlaqə</h1>
+        <p class="lead">Suallarınıza cavab tapmaq və toy & tədbir xidmətlərinizi platformamızda yerləşdirmək üçün bizə
+            yazın.</p>
+    </div>
+</div>
+
+<div class="container py-5">
+    <div class="row g-5">
+        <!-- Contact Form Column -->
+        <div class="col-lg-7">
+            <div class="contact-card p-4 p-md-5 shadow-lg border-0">
+                <h3 class="card-title-premium mb-4">Bizə mesaj göndərin</h3>
+
+                <form #contactForm="ngForm" (ngSubmit)="onSubmit()" *ngIf="!isSubmitted">
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label class="form-label">Ad və Soyad</label>
+                            <input type="text" class="form-control" name="name" [(ngModel)]="contactData.name" required
+                                placeholder="Adınız">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">E-poçt</label>
+                            <input type="email" class="form-control" name="email" [(ngModel)]="contactData.email"
+                                required placeholder="nümunə@mail.com">
+                        </div>
+                        <div class="col-12">
+                            <label class="form-label">Mövzu</label>
+                            <input type="text" class="form-control" name="subject" [(ngModel)]="contactData.subject"
+                                required placeholder="Necə kömək edə bilərik?">
+                        </div>
+                        <div class="col-12">
+                            <label class="form-label">Mesajınız</label>
+                            <textarea class="form-control" name="message" rows="5" [(ngModel)]="contactData.message"
+                                required placeholder="Mesajınızı buraya yazın..."></textarea>
+                        </div>
+                        <div class="col-12 mt-4">
+                            <button type="submit" class="btn btn-gold btn-lg w-100" [disabled]="!contactForm.valid">
+                                Göndər <i class="bi bi-send ms-2"></i>
+                            </button>
+                        </div>
+                    </div>
+                </form>
+
+                <!-- Success Message -->
+                <div class="success-message text-center py-5" *ngIf="isSubmitted">
+                    <div class="success-icon mb-4">
+                        <i class="bi bi-check-circle-fill"></i>
+                    </div>
+                    <h4>Mesajınız göndərildi!</h4>
+                    <p class="text-muted">Əməkdaşlarımız ən qısa zamanda sizinlə əlaqə saxlayacaqlar.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Contact Info Column -->
+        <div class="col-lg-5">
+            <div class="info-section">
+                <h3 class="card-title-premium mb-4">Əlaqə məlumatları</h3>
+
+                <div class="info-item d-flex align-items-center mb-4">
+                    <div class="info-icon me-3">
+                        <i class="bi bi-geo-alt"></i>
+                    </div>
+                    <div>
+                        <h6 class="mb-0">Ünvan</h6>
+                        <p class="mb-0 text-muted">Bakı ş., Nizami küç. 45, Nərimanov r-nu</p>
+                    </div>
+                </div>
+
+                <div class="info-item d-flex align-items-center mb-4">
+                    <div class="info-icon me-3">
+                        <i class="bi bi-telephone"></i>
+                    </div>
+                    <div>
+                        <h6 class="mb-0">Telefon</h6>
+                        <p class="mb-0 text-muted">+994 50 123 45 67</p>
+                    </div>
+                </div>
+
+                <div class="info-item d-flex align-items-center mb-4">
+                    <div class="info-icon me-3">
+                        <i class="bi bi-envelope"></i>
+                    </div>
+                    <div>
+                        <h6 class="mb-0">E-poçt</h6>
+                        <p class="mb-0 text-muted">info&#64;eventhub.az</p>
+                    </div>
+                </div>
+
+                <div class="info-item d-flex align-items-center mb-5">
+                    <div class="info-icon me-3">
+                        <i class="bi bi-clock"></i>
+                    </div>
+                    <div>
+                        <h6 class="mb-0">İş saatları</h6>
+                        <p class="mb-0 text-muted">B.e - Cümə: 10:00 - 19:00</p>
+                    </div>
+                </div>
+
+                <h4 class="mb-3">Bizi izləyin</h4>
+                <div class="social-links-contact d-flex gap-3">
+                    <a href="#" class="social-link"><i class="bi bi-instagram"></i></a>
+                    <a href="#" class="social-link"><i class="bi bi-facebook"></i></a>
+                    <a href="#" class="social-link"><i class="bi bi-whatsapp"></i></a>
+                    <a href="#" class="social-link"><i class="bi bi-linkedin"></i></a>
+                </div>
+            </div>
+
+            <!-- Map Placeholder -->
+            <div class="map-placeholder mt-5 shadow-sm">
+                <div class="map-overlay">
+                    <i class="bi bi-map"></i>
+                    <span>Xəritədə bax</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

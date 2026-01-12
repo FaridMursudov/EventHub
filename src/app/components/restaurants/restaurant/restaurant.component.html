@@ -1,0 +1,339 @@
+<div class="restaurant-detail-page" *ngIf="restaurant">
+    <!-- Hero Section -->
+    <section class="hero-section"
+        [style.background-image]="'linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url(' + restaurant.mainImage + ')'">
+        <div class="container h-100 d-flex flex-column justify-content-center text-white">
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a routerLink="/home" class="text-white-50">Ana Səhifə</a></li>
+                    <li class="breadcrumb-item"><a routerLink="/restaurants" class="text-white-50">Restoranlar</a></li>
+                    <li class="breadcrumb-item active text-white" aria-current="page">{{restaurant.name}}</li>
+                </ol>
+            </nav>
+            <h1 class="display-3 fw-bold mb-3">{{restaurant.name}}</h1>
+            <div class="d-flex align-items-center gap-3 mb-4">
+                <span class="badge bg-gold px-3 py-2" *ngIf="restaurant.badge">{{restaurant.badge}}</span>
+                <span class="rating"><i class="bi bi-star-fill me-1 text-warning"></i>{{restaurant.rating}}</span>
+                <span class="location"><i class="bi bi-geo-alt me-1"></i>{{restaurant.location}}</span>
+            </div>
+        </div>
+    </section>
+
+    <div class="container py-5">
+        <div class="row g-5">
+            <!-- Left Side: Main Content -->
+            <div class="col-lg-8">
+                <!-- Description -->
+                <div class="content-card mb-5">
+                    <h3 class="section-title mb-4">Haqqımızda</h3>
+                    <p class="lead text-muted">{{restaurant.description}}</p>
+                </div>
+
+                <!-- Wedding Halls -->
+                <div class="content-card mb-5" *ngIf="restaurant.halls.length > 0">
+                    <h3 class="section-title mb-4">Toy Zalları</h3>
+                    <div id="hallsCarousel" class="carousel slide" data-bs-ride="carousel">
+                        <div class="carousel-inner pb-5">
+                            <div class="carousel-item" *ngFor="let chunk of hallChunks; let i = index"
+                                [class.active]="i === 0">
+                                <div class="row g-4 px-2">
+                                    <div class="col-md-6" *ngFor="let hall of chunk">
+                                        <div class="hall-card shadow-sm border-0 h-100">
+                                            <div class="hall-img-wrapper cursor-pointer"
+                                                (click)="openLightbox(hall.images, 0)">
+                                                <img [src]="hall.images[0]" class="hall-img" [alt]="hall.name">
+                                                <div class="hall-overlay">
+                                                    <i class="bi bi-images me-2"></i>
+                                                    <span>Zalın şəkilləri</span>
+                                                </div>
+                                            </div>
+                                            <div class="p-4">
+                                                <h5 class="fw-bold mb-2">{{hall.name}}</h5>
+                                                <p class="text-muted small mb-3">{{hall.description}}</p>
+                                                <div class="d-flex align-items-center mb-3">
+                                                    <span class="hall-capacity"><i
+                                                            class="bi bi-people me-2"></i>{{hall.capacity}}</span>
+                                                </div>
+                                                <div class="d-flex flex-wrap gap-2 mb-4">
+                                                    <span class="hall-feature-tag"
+                                                        *ngFor="let feature of hall.features">{{feature}}</span>
+                                                </div>
+                                                <div class="mt-auto">
+                                                    <button class="btn-gallery w-100 py-2"
+                                                        (click)="openLightbox(hall.images, 0)">
+                                                        <i class="bi bi-images"></i>Qalereya
+                                                    </button>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Indicators -->
+                        <div class="carousel-indicators mb-0" *ngIf="hallChunks.length > 1">
+                            <button type="button" *ngFor="let chunk of hallChunks; let i = index"
+                                data-bs-target="#hallsCarousel" [attr.data-bs-slide-to]="i"
+                                [class.active]="i === 0"></button>
+                        </div>
+
+                        <!-- Side Controls -->
+                        <button class="carousel-control-prev gallery-side-ctrl" type="button"
+                            data-bs-target="#hallsCarousel" data-bs-slide="prev" *ngIf="hallChunks.length > 1">
+                            <i class="bi bi-chevron-left"></i>
+                        </button>
+                        <button class="carousel-control-next gallery-side-ctrl" type="button"
+                            data-bs-target="#hallsCarousel" data-bs-slide="next" *ngIf="hallChunks.length > 1">
+                            <i class="bi bi-chevron-right"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Menu Selection (Modal Trigger) -->
+                <div class="content-card mb-5 d-flex justify-content-between align-items-center"
+                    *ngIf="menuCategories.length > 0">
+                    <div>
+                        <h3 class="section-title mb-1">Restoran Menusu</h3>
+                        <p class="text-muted small mb-0">{{restaurant.menu.length}} növ yemək və içki</p>
+                    </div>
+                    <button class="btn btn-gold px-4 fw-bold" data-bs-toggle="modal" data-bs-target="#menuModal">Menyuya
+                        Bax</button>
+                </div>
+
+                <!-- Menu Modal -->
+                <div class="modal fade" id="menuModal" tabindex="-1" aria-labelledby="menuModalLabel"
+                    aria-hidden="true">
+                    <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+                        <div class="modal-content border-0 shadow">
+                            <div class="modal-header border-bottom-0 pb-0">
+                                <h4 class="modal-title fw-bold" id="menuModalLabel">Restoran Menusu</h4>
+                                <button type="button" class="btn-close" data-bs-dismiss="modal"
+                                    aria-label="Close"></button>
+                            </div>
+                            <div class="modal-body p-4">
+                                <div class="menu-category-section mb-5" *ngFor="let category of menuCategories">
+                                    <h5 class="category-name mb-4 text-gold fw-bold">{{category.name}}</h5>
+                                    <div class="row g-4">
+                                        <div class="col-md-6" *ngFor="let item of category.items">
+                                            <div
+                                                class="menu-item-card d-flex gap-3 p-3 rounded border align-items-center h-100">
+                                                <div class="menu-item-img-wrapper" *ngIf="item.image">
+                                                    <img [src]="item.image" [alt]="item.name"
+                                                        class="menu-item-img rounded shadow-sm">
+                                                </div>
+                                                <div class="flex-grow-1">
+                                                    <div class="d-flex justify-content-between align-items-start mb-1">
+                                                        <h6 class="fw-bold mb-0 text-dark">{{item.name}}</h6>
+                                                        <span
+                                                            class="fw-bold text-gold small ms-2 whitespace-nowrap">{{item.price}}</span>
+                                                    </div>
+                                                    <p class="text-muted x-small mb-0">{{item.description}}</p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="modal-footer border-top-0 pt-0">
+                                <button type="button" class="btn btn-dark px-4" data-bs-dismiss="modal">Bağla</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Services Section -->
+                <div class="content-card mb-5" *ngIf="restaurant.services && restaurant.services.length > 0">
+                    <h3 class="section-title mb-4">Xidmətlər</h3>
+                    <div class="services-grid">
+                        <div class="service-tag d-flex align-items-center justify-content-between"
+                            *ngFor="let service of restaurant.services">
+                            <div class="d-flex align-items-center">
+                                <i
+                                    [class]="'bi ' + (service.icon || 'bi-check-circle-fill') + ' me-3 fs-5 text-gold'"></i>
+                                <span class="fw-bold text-dark">{{service.name}}</span>
+                            </div>
+                            <span class="service-price-tag shadow-sm" *ngIf="service.price">
+                                {{service.price}}
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Gallery Carousel -->
+                <div class="content-card mb-5" *ngIf="restaurant.gallery.length > 0">
+                    <h3 class="section-title mb-4">Qalereya</h3>
+                    <div id="galleryCarousel" class="carousel slide" data-bs-ride="carousel" data-bs-interval="4000">
+                        <!-- Indicators -->
+                        <div class="carousel-indicators mb-0" *ngIf="galleryChunks.length > 1">
+                            <button type="button" data-bs-target="#galleryCarousel"
+                                *ngFor="let chunk of galleryChunks; let i = index" [attr.data-bs-slide-to]="i"
+                                [class.active]="i === 0" [attr.aria-current]="i === 0 ? 'true' : null"
+                                [attr.aria-label]="'Slide ' + (i + 1)"></button>
+                        </div>
+
+                        <div class="carousel-inner">
+                            <div class="carousel-item" *ngFor="let chunk of galleryChunks; let i = index"
+                                [class.active]="i === 0">
+                                <div class="row g-2">
+                                    <div class="col-4" *ngFor="let img of chunk; let imgIndex = index">
+                                        <div class="gallery-item-wrapper"
+                                            (click)="openLightbox(restaurant.gallery, i * 3 + imgIndex)">
+                                            <img [src]="img" class="img-fluid rounded shadow-sm gallery-thumb"
+                                                alt="Gallery image">
+                                            <div class="gallery-overlay">
+                                                <i class="bi bi-zoom-in"></i>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Side Controls -->
+                        <button class="carousel-control-prev gallery-side-ctrl" type="button"
+                            data-bs-target="#galleryCarousel" data-bs-slide="prev" *ngIf="galleryChunks.length > 1">
+                            <i class="bi bi-chevron-left"></i>
+                        </button>
+                        <button class="carousel-control-next gallery-side-ctrl" type="button"
+                            data-bs-target="#galleryCarousel" data-bs-slide="next" *ngIf="galleryChunks.length > 1">
+                            <i class="bi bi-chevron-right"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Reviews Section -->
+                <div class="content-card mb-5">
+                    <h3 class="section-title mb-4">Müştəri Rəyləri</h3>
+
+                    <!-- Review Form -->
+                    <div class="review-form-container p-4 rounded mb-5 border">
+                        <h5 class="fw-bold mb-3">Rəy bildir</h5>
+                        <div class="row g-3 mb-3">
+                            <div class="col-md-6">
+                                <label class="form-label text-muted small">Adınız</label>
+                                <input type="text" class="form-control" placeholder="Adınızı daxil edin"
+                                    [(ngModel)]="newName">
+                            </div>
+                            <div class="col-md-6 text-md-end">
+                                <label class="form-label d-block text-muted small">Reytinqiniz</label>
+                                <div class="star-rating fs-3 d-flex justify-content-md-end">
+                                    <i *ngFor="let star of [1,2,3,4,5]" class="bi bi-star-fill cursor-pointer ms-1"
+                                        [class.active]="star <= (hoverRating || newRating)"
+                                        (mouseenter)="hoverRating = star" (mouseleave)="hoverRating = 0"
+                                        (click)="setRating(star)"></i>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label text-muted small">Şərhiniz</label>
+                            <textarea class="form-control" rows="3"
+                                placeholder="Restoran haqqında fikirlərinizi bölüşün..."
+                                [(ngModel)]="newComment"></textarea>
+                        </div>
+                        <button class="btn btn-gold px-4 py-2 fw-bold" (click)="submitReview()"
+                            [disabled]="newRating === 0 || !newComment.trim() || !newName.trim()">Göndər</button>
+                    </div>
+
+                    <!-- Reviews List -->
+                    <div class="reviews-list">
+                        <div class="review-item mb-4 pb-4 border-bottom" *ngFor="let review of restaurant.reviews">
+                            <div class="d-flex justify-content-between align-items-center mb-2">
+                                <div class="reviewer-info">
+                                    <h6 class="fw-bold mb-0">{{review.userName}}</h6>
+                                    <span class="text-muted small">{{review.date}}</span>
+                                </div>
+                                <div class="rating text-warning">
+                                    <i class="bi bi-star-fill me-1" *ngFor="let star of [1,2,3,4,5]"
+                                        [class.text-muted]="star > review.rating"></i>
+                                </div>
+                            </div>
+                            <p class="mb-3">{{review.comment}}</p>
+
+                            <!-- Owner Reply -->
+                            <div class="owner-reply p-3 rounded ms-4 border-start border-gold border-3 bg-light"
+                                *ngIf="review.reply">
+                                <div class="d-flex justify-content-between align-items-center mb-1">
+                                    <span class="fw-bold small text-gold"><i
+                                            class="bi bi-reply-fill me-1"></i>Restoranın cavabı</span>
+                                    <span class="text-muted x-small">{{review.reply.date}}</span>
+                                </div>
+                                <p class="mb-0 small italic">{{review.reply.comment}}</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Side: Sidebar / Contact & Map -->
+            <div class="col-lg-4">
+                <div class="sticky-sidebar">
+                    <!-- Contact Info Card -->
+                    <div class="contact-sidebar-card p-4 shadow-sm mb-4">
+                        <h4 class="fw-bold mb-4">Əlaqə Məlumatları</h4>
+                        <ul class="list-unstyled contact-list">
+                            <li class="mb-3 d-flex align-items-start gap-3">
+                                <i class="bi bi-geo-alt text-gold fs-5"></i>
+                                <div>
+                                    <div class="fw-bold">Ünvan</div>
+                                    <div class="text-muted small">{{restaurant.address}}</div>
+                                </div>
+                            </li>
+                            <li class="mb-3 d-flex align-items-start gap-3">
+                                <i class="bi bi-telephone text-gold fs-5"></i>
+                                <div>
+                                    <div class="fw-bold">Telefon</div>
+                                    <div class="text-muted small">{{restaurant.phone}}</div>
+                                </div>
+                            </li>
+                            <li class="mb-3 d-flex align-items-start gap-3">
+                                <i class="bi bi-envelope text-gold fs-5"></i>
+                                <div>
+                                    <div class="fw-bold">E-poçt</div>
+                                    <div class="text-muted small">{{restaurant.email}}</div>
+                                </div>
+                            </li>
+                            <li class="mb-3 d-flex align-items-start gap-3">
+                                <i class="bi bi-globe text-gold fs-5"></i>
+                                <div>
+                                    <div class="fw-bold">Vebsayt</div>
+                                    <div class="text-muted small">{{restaurant.website}}</div>
+                                </div>
+                            </li>
+                        </ul>
+                        <button class="btn btn-gold w-100 py-3 mt-2 fw-bold">Rezervasiya et</button>
+                    </div>
+
+                    <!-- Map Card -->
+                    <div class="content-card mb-4" *ngIf="restaurant.mapUrl">
+                        <h5 class="fw-bold mb-3">Xəritədə yeri</h5>
+                        <div class="map-container rounded overflow-hidden shadow-sm">
+                            <iframe [src]="sanitizedMapUrl" width="100%" height="250" style="border:0;"
+                                allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Lightbox (Custom Overlay) -->
+    <div class="lightbox-overlay" *ngIf="isLightboxOpen" (click)="closeLightbox()">
+        <div class="lightbox-container" (click)="$event.stopPropagation()">
+            <button class="lightbox-close" (click)="closeLightbox()"><i class="bi bi-x-lg"></i></button>
+            <button class="lightbox-btn prev" (click)="navigateLightbox(-1)" *ngIf="currentLightboxImages.length > 1">
+                <i class="bi bi-chevron-left"></i>
+            </button>
+            <div class="lightbox-media">
+                <img [src]="currentLightboxImages[currentImageIndex]" class="lightbox-img shadow-lg"
+                    alt="Full screen image">
+                <div class="lightbox-caption">
+                    <span class="badge bg-gold px-3">{{currentImageIndex + 1}} / {{currentLightboxImages.length}}</span>
+                </div>
+            </div>
+            <button class="lightbox-btn next" (click)="navigateLightbox(1)" *ngIf="currentLightboxImages.length > 1">
+                <i class="bi bi-chevron-right"></i>
+            </button>
+        </div>
+    </div>
+</div>

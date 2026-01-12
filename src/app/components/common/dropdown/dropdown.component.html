@@ -1,0 +1,15 @@
+<div class="custom-dropdown-container">
+    <label class="form-label" *ngIf="label">{{label}}</label>
+    <div class="custom-dropdown" [class.active]="isOpen">
+        <div class="dropdown-selected" (click)="toggleDropdown($event)">
+            <span>{{ selectedItem ? selectedItem.displayName : placeholder }}</span>
+            <i class="bi bi-chevron-down"></i>
+        </div>
+        <ul class="dropdown-options">
+            <li *ngFor="let item of items" [class.active]="item.key === selectedKey"
+                (click)="selectOption(item, $event)">
+                {{item.displayName}}
+            </li>
+        </ul>
+    </div>
+</div>

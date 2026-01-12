@@ -1,0 +1,101 @@
+<!-- Top Carousel Section -->
+<div id="restaurantCarousel" class="carousel slide carousel-fade">
+    <div class="carousel-indicators">
+        <button type="button" data-bs-target="#restaurantCarousel"
+            *ngFor="let rest of carouselRestaurants; let i = index" [attr.data-bs-slide-to]="i" [class.active]="i === 0"
+            [attr.aria-label]="'Slide ' + (i + 1)"></button>
+    </div>
+    <div class="carousel-inner shadow-lg">
+        <div class="carousel-item" *ngFor="let rest of carouselRestaurants; let i = index" [class.active]="i === 0">
+            <div class="carousel-img-wrapper">
+                <img [src]="rest.imageUrl" class="d-block w-100 carousel-img" [alt]="rest.name">
+                <div class="carousel-caption d-none d-md-block">
+                    <h2 class="display-4 fw-bold">{{rest.name}}</h2>
+                    <p class="lead">{{rest.address}}</p>
+                    <div class="badge bg-gold px-3 py-2" *ngIf="rest.badge">
+                        <i [ngClass]="rest.badge.icon"></i>
+                        {{rest.badge.label}}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <button class="carousel-control-prev" type="button" data-bs-target="#restaurantCarousel" data-bs-slide="prev">
+        <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+        <span class="visually-hidden">Əvvəlki</span>
+    </button>
+    <button class="carousel-control-next" type="button" data-bs-target="#restaurantCarousel" data-bs-slide="next">
+        <span class="carousel-control-next-icon" aria-hidden="true"></span>
+        <span class="visually-hidden">Növbəti</span>
+    </button>
+</div>
+
+<!-- Main Section -->
+<div class="container py-5">
+    <!-- Filter Section -->
+    <div class="filter-section mb-5 p-4 shadow-sm">
+        <div class="row g-3 align-items-end">
+            <div class="col-lg-4 col-md-6">
+                <label class="form-label">Axtarış</label>
+                <div class="input-group">
+                    <span class="input-group-text"><i class="bi bi-search"></i></span>
+                    <input type="text" class="form-control" placeholder="Restoran adı...">
+                </div>
+            </div>
+            <div class="col-lg-2 col-md-6">
+                <app-dropdown [label]="'Məkan'" [items]="locationOptions" [selectedKey]="selectedLocationKey"
+                    (selectionChange)="onLocationChange($event)">
+                </app-dropdown>
+            </div>
+            <div class="col-lg-2 col-md-6">
+                <app-dropdown [label]="'Reytinq'" [items]="ratingOptions" [selectedKey]="selectedRatingKey"
+                    (selectionChange)="onRatingChange($event)">
+                </app-dropdown>
+            </div>
+            <div class="col-lg-2 col-md-6">
+                <app-dropdown [label]="'Qiymət'" [items]="priceOptions" [selectedKey]="selectedPriceKey"
+                    (selectionChange)="onPriceChange($event)">
+                </app-dropdown>
+            </div>
+            <div class="col-lg-2">
+                <button class="btn btn-gold w-100">Axtar</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="section-header mb-5">
+        <h1 class="section-title">Restoranlar</h1>
+        <p class="text-muted">Ən möhtəşəm toy mərasimləri üçün seçilmiş məkanlar</p>
+    </div>
+
+    <div class="row g-4">
+        <div class="col-md-4 col-lg-4" *ngFor="let restoran of restaurants">
+            <!-- <div class="card h-100 restaurant-card border-0 shadow-sm" [routerLink]="['/restaurants', item.id]"
+                style="cursor: pointer;">
+                <div class="img-wrapper">
+                    <img [src]="item.image" class="restaurant-img" [alt]="item.name">
+                    <div class="card-badge" *ngIf="item.badge">
+                        <i class="bi me-1" [ngClass]="{
+                            'bi-gem': item.badge === 'Premium',
+                            'bi-stars': item.badge === 'Yeni'
+                        }"></i>
+                        {{item.badge}}
+                    </div>
+                </div>
+                <div class="card-body">
+                    <h5 class="card-title">{{item.name}}</h5>
+                    <p class="card-text mb-2"><i class="bi bi-geo-alt me-1"></i>{{item.location}}</p>
+                    <div class="card-footer-info mb-3">
+                        <span class="rating"><i class="bi bi-star-fill me-1"></i>{{item.rating}}</span>
+                    </div>
+                    <button class="btn btn-outline-gold w-100 py-2 fw-bold">Ətraflı bax</button>
+                </div>
+            </div> -->
+
+            <app-main-item-card [cardDetails]="restoran"></app-main-item-card>
+        </div>
+    </div>
+
+    <!-- Pagination Section -->
+    <app-pagination [totalCount]="180"></app-pagination>
+</div>
